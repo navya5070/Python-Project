@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Global Stock Volatility Analytics Dashboard
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="hero-section text-center">
+
+        <h1 class="display-4">
+            📈 Global Stock Volatility Analytics Dashboard
+        </h1>
+
+        <p class="lead">
+            Analyze 120+ International Companies using Historical Stock Market Data
+        </p>
+
+    </div>
+
+    <!-- SEARCH CARD -->
+
+    <div class="card-box mt-5">
+
+        <h3 class="text-center mb-4">
+            Company Analysis
+        </h3>
+
+        <form action="/dashboard"
+              method="POST">
+
+            <label class="form-label">
+
+                Search Company
+
+            </label>
+
+            <input
+                type="text"
+                list="companies"
+                name="company"
+                class="form-control"
+                placeholder="Start typing company name..."
+                required>
+
+            <datalist id="companies">
+
+                {% for c in companies %}
+
+                <option value="{{ c }}">
+
+                {% endfor %}
+
+            </datalist>
+
+            <button
+                type="submit"
+                class="btn btn-primary mt-4 w-100">
+
+                Analyze Company
+
+            </button>
+
+        </form>
+
+        <!-- PORTFOLIO BUTTON -->
+
+        <a href="/portfolio"
+           class="btn btn-success mt-3 w-100">
+
+            Portfolio Comparison
+
+        </a>
+
+    </div>
+
+    <!-- FEATURES -->
+
+    <div class="row mt-5">
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <h4>
+                    📊 Volatility Analysis
+                </h4>
+
+                <p>
+                    Measure stock risk using rolling volatility calculations.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <h4>
+                    📈 Trend Forecasting
+                </h4>
+
+                <p>
+                    Predict future volatility using statistical forecasting techniques.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+                <h4>
+                    💼 Portfolio Comparison
+                </h4>
+
+                <p>
+                    Compare multiple companies and evaluate risk-return performance.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROJECT INFO -->
+
+    <div class="card-box mt-5">
+
+        <h3>
+            About This Project
+        </h3>
+
+        <p>
+            This dashboard analyzes historical stock market data from
+            120 international companies. It calculates volatility, predicts future
+            market risk, visualizes trends, and provides portfolio comparison tools.
+        </p>
+
+        <p>
+            Technologies Used:
+        </p>
+
+        <ul>
+
+            <li>Python</li>
+
+            <li>Pandas</li>
+
+            <li>NumPy</li>
+
+            <li>SciPy</li>
+
+            <li>Matplotlib</li>
+
+            <li>Seaborn</li>
+
+            <li>Flask</li>
+
+            <li>Bootstrap</li>
+
+        </ul>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="text-center mt-5 mb-4">
+
+        <p class="text-secondary">
+
+            Global Stock Volatility Analytics Dashboard
+
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
